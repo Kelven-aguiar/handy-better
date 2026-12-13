@@ -28,6 +28,7 @@ mod settings;
 mod shortcut;
 mod signal_handle;
 mod system_languages;
+pub mod target_session;
 mod transcription_coordinator;
 mod transcription_hook;
 mod tray;
@@ -737,6 +738,7 @@ pub fn run(cli_args: CliArgs) {
             shortcut::resume_all_bindings,
             shortcut::change_mute_while_recording_setting,
             shortcut::change_append_trailing_space_setting,
+            shortcut::change_insert_into_captured_target_setting,
             shortcut::change_lazy_stream_close_setting,
             shortcut::change_vad_enabled_setting,
             shortcut::change_long_form_chunking_setting,
@@ -1103,6 +1105,7 @@ pub fn run(cli_args: CliArgs) {
             WEBVIEW_LOG_STREAMING.store(settings.debug_mode, Ordering::Relaxed);
             let app_handle = app.handle().clone();
             app.manage(TranscriptionCoordinator::new(app_handle.clone()));
+            target_session::init(&app_handle);
 
             initialize_core_logic(&app_handle);
 

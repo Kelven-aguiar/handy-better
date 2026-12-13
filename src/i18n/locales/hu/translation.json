@@ -818,6 +818,10 @@
         "label": "Záró szóköz hozzáfűzése",
         "description": "Szóköz hozzáadása a beillesztett átirat után"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Billentyűzetkezelés",
         "description": "Válaszd ki a billentyűparancsokat kezelő háttérrendszert.",
@@ -954,6 +958,8 @@
     "pasteFailed": "A szöveget nem sikerült beilleszteni az aktív alkalmazásba.",
     "pasteBlockedElevatedTitle": "Rendszergazdai alkalmazásba nem lehet beilleszteni",
     "pasteBlockedElevated": "Az aktív alkalmazás rendszergazdaként fut, ezért a Handy nem tud beilleszteni bele. Az átiratot az Előzményekből másolhatod ki.",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "Beillesztve utófeldolgozás nélkül",
     "postProcessFailed": "Az utófeldolgozás nem fejeződött be, ezért az eredeti átirat lett beillesztve.",
     "filePostProcessFailedTitle": "Átírva utófeldolgozás nélkül",

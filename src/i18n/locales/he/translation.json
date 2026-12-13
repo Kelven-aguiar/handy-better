@@ -818,6 +818,10 @@
         "label": "הוסף רווח בסוף",
         "description": "הוסף רווח אחרי התמלול המודבק"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "מימוש מקלדת",
         "description": "בחר את מנגנון קיצורי המקלדת.",
@@ -954,6 +958,8 @@
     "pasteFailed": "לא ניתן היה להדביק את הטקסט ביישום הפעיל.",
     "pasteBlockedElevatedTitle": "לא ניתן להדביק ביישומי מנהל",
     "pasteBlockedElevated": "היישום הפעיל רץ כמנהל מערכת, ולכן Handy לא יכול להדביק בו. אפשר להעתיק את התמלול מההיסטוריה.",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "הודבק ללא עיבוד משלים",
     "postProcessFailed": "העיבוד המשלים לא הסתיים, ולכן התמלול הודבק כפי שהוא.",
     "filePostProcessFailedTitle": "תומלל ללא עיבוד משלים",

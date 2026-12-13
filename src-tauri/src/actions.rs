@@ -557,6 +557,9 @@ impl ShortcutAction for TranscribeAction {
 
         let binding_id = binding_id.to_string();
         RECORDING_SESSION.fetch_add(1, Ordering::SeqCst);
+        // Bind this recording to the field the user was in when they pressed
+        // the shortcut (captured on the press itself, before any overlay).
+        crate::target_session::begin_session(app);
         let tray_started = Instant::now();
         set_tray_state(app, TrayIconState::Recording);
         let tray_elapsed = tray_started.elapsed();
@@ -680,6 +683,7 @@ impl ShortcutAction for TranscribeAction {
         } else {
             // Starting failed (for example due to blocked microphone permissions).
             // Revert UI state so we don't stay stuck in the recording overlay.
+            crate::target_session::cancel_recording(app);
             tm.cancel_stream();
             set_tray_state(app, TrayIconState::Idle);
             if let Some(err) = recording_error {
@@ -737,6 +741,9 @@ impl ShortcutAction for TranscribeAction {
 
         let binding_id = binding_id.to_string(); // Clone binding_id for the async task
         let post_process = self.post_process;
+        // This recording's own target. Dropped without delivering (cancel,
+        // error, empty text), it ends the session and forgets the target.
+        let target_session = crate::target_session::stop_recording(app);
         let cancel_generation = rm.cancel_generation();
 
         tauri::async_runtime::spawn(async move {
@@ -900,6 +907,7 @@ impl ShortcutAction for TranscribeAction {
                                 std::thread::Builder::new()
                                     .name("paste".into())
                                     .spawn(move || {
+                                        let target_session = target_session;
                                         if rm_for_paste.was_cancelled_since(cancel_generation) {
                                             debug!(
                                                 "Transcription operation cancelled before paste"
@@ -913,46 +921,70 @@ impl ShortcutAction for TranscribeAction {
                                         // UI while this paste ran.
                                         let owns_ui =
                                             || RECORDING_SESSION.load(Ordering::SeqCst) == session;
-                                        let (outcome, notice) =
-                                            match utils::paste(final_text, ah_clone.clone()) {
-                                                Ok(utils::PasteOutcome::Pasted) => {
-                                                    debug!(
-                                                        "Text pasted successfully in {:?}",
-                                                        paste_time.elapsed()
-                                                    );
-                                                    // Leave a newer session's notice alone.
-                                                    if owns_ui() {
-                                                        notices::clear(
-                                                            &ah_clone,
-                                                            NoticeSource::Dictation,
-                                                        );
+                                        let output = match target_session {
+                                            Some(session) => {
+                                                output_from_delivery(session.deliver(&final_text))
+                                            }
+                                            None => {
+                                                match utils::paste(final_text, ah_clone.clone()) {
+                                                    Ok(utils::PasteOutcome::Pasted) => {
+                                                        Output::Pasted
                                                     }
-                                                    let notice = post_process_failed.then(|| {
-                                                        Notice::new(
-                                                            NoticeCode::PostProcessFailed,
-                                                            NoticeSource::Dictation,
-                                                        )
-                                                    });
-                                                    (TranscriptionOutcome::Typed, notice)
+                                                    Ok(utils::PasteOutcome::Blocked) => {
+                                                        Output::Blocked
+                                                    }
+                                                    Err(e) => Output::Failed(e),
                                                 }
-                                                Ok(utils::PasteOutcome::Blocked) => (
+                                            }
+                                        };
+                                        let (outcome, notice) = match output {
+                                            Output::Pasted => {
+                                                debug!(
+                                                    "Text pasted successfully in {:?}",
+                                                    paste_time.elapsed()
+                                                );
+                                                // Leave a newer session's notice alone.
+                                                if owns_ui() {
+                                                    notices::clear(
+                                                        &ah_clone,
+                                                        NoticeSource::Dictation,
+                                                    );
+                                                }
+                                                let notice = post_process_failed.then(|| {
+                                                    Notice::new(
+                                                        NoticeCode::PostProcessFailed,
+                                                        NoticeSource::Dictation,
+                                                    )
+                                                });
+                                                (TranscriptionOutcome::Typed, notice)
+                                            }
+                                            Output::Blocked => (
+                                                TranscriptionOutcome::Failed,
+                                                Some(Notice::new(
+                                                    NoticeCode::PasteBlockedElevated,
+                                                    NoticeSource::Dictation,
+                                                )),
+                                            ),
+                                            // Nothing was pasted anywhere; the
+                                            // transcript is in history.
+                                            Output::TargetUnavailable => (
+                                                TranscriptionOutcome::Failed,
+                                                Some(Notice::new(
+                                                    NoticeCode::TargetUnavailable,
+                                                    NoticeSource::Dictation,
+                                                )),
+                                            ),
+                                            Output::Failed(e) => {
+                                                error!("Failed to paste transcription: {}", e);
+                                                (
                                                     TranscriptionOutcome::Failed,
                                                     Some(Notice::new(
-                                                        NoticeCode::PasteBlockedElevated,
+                                                        NoticeCode::PasteFailed,
                                                         NoticeSource::Dictation,
                                                     )),
-                                                ),
-                                                Err(e) => {
-                                                    error!("Failed to paste transcription: {}", e);
-                                                    (
-                                                        TranscriptionOutcome::Failed,
-                                                        Some(Notice::new(
-                                                            NoticeCode::PasteFailed,
-                                                            NoticeSource::Dictation,
-                                                        )),
-                                                    )
-                                                }
-                                            };
+                                                )
+                                            }
+                                        };
                                         match (owns_ui(), notice) {
                                             (true, Some(notice)) => {
                                                 notices::raise(&ah_clone, notice)
@@ -1047,6 +1079,29 @@ impl ShortcutAction for TranscribeAction {
             "TranscribeAction::stop completed in {:?}",
             stop_time.elapsed()
         );
+    }
+}
+
+/// What became of a transcript handed to the output step.
+enum Output {
+    Pasted,
+    Blocked,
+    /// The recording's own field is gone or unreachable.
+    TargetUnavailable,
+    Failed(String),
+}
+
+fn output_from_delivery(
+    result: Result<dictation_target::Delivered, dictation_target::DeliveryError>,
+) -> Output {
+    use dictation_target::DeliveryError;
+    match result {
+        Ok(_) => Output::Pasted,
+        Err(DeliveryError::Blocked) => Output::Blocked,
+        Err(DeliveryError::PasteFailed(e)) => Output::Failed(e),
+        Err(
+            DeliveryError::NoTarget | DeliveryError::TargetGone | DeliveryError::TargetUnreachable,
+        ) => Output::TargetUnavailable,
     }
 }
 

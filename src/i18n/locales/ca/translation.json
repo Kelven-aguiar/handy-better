@@ -818,6 +818,10 @@
         "label": "Afegiu un espai al final",
         "description": "Afegeix un espai après de la transcripció enganxada"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Implementació del teclat",
         "description": "Tria el motor de dreceres de teclat.",
@@ -954,6 +958,8 @@
     "pasteFailed": "No s'ha pogut enganxar el text a l'aplicació activa.",
     "pasteBlockedElevatedTitle": "No es pot enganxar en apps admin",
     "pasteBlockedElevated": "L'aplicació activa s'executa com a administrador, així que Handy no hi pot enganxar. Pots copiar la transcripció des d'Historial.",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "Enganxat sense postprocessament",
     "postProcessFailed": "El postprocessament no ha acabat, així que la transcripció s'ha enganxat tal qual.",
     "filePostProcessFailedTitle": "Transcrit sense postprocessament",

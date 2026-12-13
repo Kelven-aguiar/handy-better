@@ -42,6 +42,9 @@ pub enum NoticeCode {
     TranscriptionFailed,
     PasteFailed,
     PasteBlockedElevated,
+    /// The field captured when the recording started is gone or unreachable;
+    /// the transcript was kept (history) and pasted nowhere else.
+    TargetUnavailable,
     NoMicrophone,
     MicrophoneSilent,
     MicPermissionDenied,
@@ -59,6 +62,7 @@ impl NoticeCode {
             Self::TranscriptionFailed
             | Self::PasteFailed
             | Self::PasteBlockedElevated
+            | Self::TargetUnavailable
             | Self::NoMicrophone
             | Self::MicrophoneSilent
             | Self::MicPermissionDenied
@@ -76,6 +80,7 @@ impl NoticeCode {
             Self::TranscriptionFailed => &strings.transcription_failed_title,
             Self::PasteFailed => &strings.paste_failed_title,
             Self::PasteBlockedElevated => &strings.paste_blocked_elevated_title,
+            Self::TargetUnavailable => &strings.target_unavailable_title,
             Self::NoMicrophone => &strings.no_input_device_title,
             Self::MicrophoneSilent => &strings.microphone_silent_title,
             Self::MicPermissionDenied => &strings.mic_permission_denied_title,

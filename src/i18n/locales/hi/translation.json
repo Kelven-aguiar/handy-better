@@ -818,6 +818,10 @@
         "label": "आखिर में स्पेस जोड़ें",
         "description": "पेस्ट किए गए ट्रांसक्रिप्शन के बाद एक स्पेस जोड़ें"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "कीबोर्ड बैकएंड",
         "description": "कीबोर्ड शॉर्टकट का बैकएंड चुनें.",
@@ -954,6 +958,8 @@
     "pasteFailed": "खुले हुए ऐप्लिकेशन में टेक्स्ट पेस्ट नहीं किया जा सका.",
     "pasteBlockedElevatedTitle": "एडमिन ऐप में पेस्ट नहीं हो सकता",
     "pasteBlockedElevated": "खुला हुआ ऐप्लिकेशन एडमिनिस्ट्रेटर के रूप में चल रहा है, इसलिए Handy उसमें पेस्ट नहीं कर सकता। आप इतिहास से ट्रांसक्रिप्ट कॉपी कर सकते हैं।",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "पोस्ट प्रोसेस के बिना पेस्ट किया गया",
     "postProcessFailed": "पोस्ट प्रोसेस पूरा नहीं हुआ, इसलिए ट्रांसक्रिप्ट जैसा था वैसा ही पेस्ट किया गया।",
     "filePostProcessFailedTitle": "पोस्ट प्रोसेस के बिना ट्रांसक्राइब किया गया",

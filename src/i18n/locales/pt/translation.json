@@ -818,6 +818,10 @@
         "label": "Adicionar Espaço Final",
         "description": "Adicionar um espaço após a transcrição colada"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Inserir Onde a Gravação Começou",
+        "description": "Cola cada transcrição no campo que estava focado quando a gravação começou, mesmo que você tenha trocado de aplicativo ou aba (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Implementação do Teclado",
         "description": "Escolha o sistema responsável pelos atalhos de teclado.",
@@ -954,6 +958,8 @@
     "pasteFailed": "Não foi possível colar o texto no aplicativo ativo.",
     "pasteBlockedElevatedTitle": "Colagem bloqueada por app admin",
     "pasteBlockedElevated": "O aplicativo ativo está sendo executado como administrador, então o Handy não consegue colar nele. Você pode copiar a transcrição do Histórico.",
+    "targetUnavailableTitle": "Campo Não Encontrado",
+    "targetUnavailable": "O campo onde esta gravação começou foi fechado ou não está acessível, então nada foi colado em outro lugar. Você pode copiar a transcrição no Histórico.",
     "postProcessFailedTitle": "Colado sem pós-processamento",
     "postProcessFailed": "O pós-processamento não terminou, então a transcrição foi colada como está.",
     "filePostProcessFailedTitle": "Transcrito sem pós-processamento",

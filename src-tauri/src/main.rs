@@ -35,6 +35,13 @@ fn main() {
         std::process::exit(handy_app_lib::engine_supervisor::run_worker());
     }
 
+    // Browser extension bridge: Chrome/Edge start Handy as the native
+    // messaging host with the extension origin as the first argument. Relay
+    // and exit; never start a second app instance.
+    if handy_app_lib::target_session::is_native_host_invocation() {
+        std::process::exit(handy_app_lib::target_session::run_native_host());
+    }
+
     let cli_args = CliArgs::parse();
     handy_app_lib::run(cli_args)
 }

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Handy Dictation Target",
+  "version": "0.1.0",
+  "description": "Lets Handy insert each transcription into the exact field where that recording started, even after you switch tabs or apps.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlHXEU9IxhEyWrc8jk38zsVMg+nlPPCkakkrEPiDC/oODqPe4MUHnd5vgrFKW+lqjCq80mzTdmBOqkBPYFWBB8iYC9caKVIDSSWGAa1j93qYhqz4j58edioUJMBFjzOtOJkIxgyek9zNE9iq0u7NGN1nOZknNOk1Ac/ssul8C9iQkmLtX7aTKf0/9Jtbi7fXKQmPIdepd1U7dEb9MvgUxaMe5RtTbEIQM9pLO8Pf8SBJGRU0z3Fz9FFKUDpTcYP2axKd1YthH3XwwGrmqdIKTZeDWutDJwPyAsjsUb4OR/qaBGIKT1N9t8NwjqyIaBnOqoVajjGefVC51LgHsPCUPZwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["nativeMessaging", "scripting", "tabs", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "match_about_blank": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_start"
+    }
+  ]
+}
