@@ -1341,6 +1341,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "dictation-target"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "serde",
+ "serde_json",
+ "windows 0.61.3",
+]
+
+[[package]]
 name = "digest"
 version = "0.10.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2466,6 +2476,7 @@ dependencies = [
  "arboard",
  "chrono",
  "clap",
+ "dictation-target",
  "earshot",
  "enigo",
  "env_filter",

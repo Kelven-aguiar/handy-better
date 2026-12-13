@@ -818,6 +818,10 @@
         "label": "Ավելացնել բացատ վերջում",
         "description": "Ավելացնել բացատ տեղադրված տառադարձումից հետո"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Ստեղնաշարի շարժիչ",
         "description": "Ընտրեք ստեղնային դյուրանցումների շարժիչը։",
@@ -954,6 +958,8 @@
     "pasteFailed": "Տեքստը չհաջողվեց տեղադրել ակտիվ հավելվածում։",
     "pasteBlockedElevatedTitle": "Չի տեղադրվում ադմին հավելվածում",
     "pasteBlockedElevated": "Ակտիվ հավելվածն աշխատում է ադմինիստրատորի իրավունքներով, ուստի Handy-ն չի կարող տեքստ տեղադրել դրանում։ Կարող եք պատճենել տառադարձումը Պատմությունից։",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "Տեղադրվեց առանց հետմշակման",
     "postProcessFailed": "Հետմշակումը չավարտվեց, ուստի տառադարձումը տեղադրվեց ինչպես կա։",
     "filePostProcessFailedTitle": "Տառադարձվեց առանց հետմշակման",

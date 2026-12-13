@@ -818,6 +818,10 @@
         "label": "Lägg till avslutande mellanslag",
         "description": "Lägg till ett mellanslag efter klistrad transkription"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Tangentbordsimplementering",
         "description": "Välj tangentbordsgenvägens implementation.",
@@ -954,6 +958,8 @@
     "pasteFailed": "Texten kunde inte klistras in i det aktiva programmet.",
     "pasteBlockedElevatedTitle": "Kan inte klistra in i admin-appar",
     "pasteBlockedElevated": "Det aktiva programmet körs som administratör, så Handy kan inte klistra in i det. Du kan kopiera transkriptionen från Historik.",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "Inklistrat utan efterbearbetning",
     "postProcessFailed": "Efterbearbetningen slutfördes inte, så transkriptionen klistrades in som den är.",
     "filePostProcessFailedTitle": "Transkriberat utan efterbearbetning",

@@ -818,6 +818,10 @@
         "label": "Интервал в края",
         "description": "Добавяне на интервал след поставената транскрипция"
       },
+      "insertIntoCapturedTarget": {
+        "label": "Insert Where Recording Started",
+        "description": "Paste each transcript into the field that was focused when its recording started, even if you switched apps or tabs since (Windows)."
+      },
       "keyboardImplementation": {
         "title": "Реализация на клавиатурата",
         "description": "Избор на бекенд за глобалните бързи клавиши.",
@@ -954,6 +958,8 @@
     "pasteFailed": "Текстът не можа да бъде поставен в активното приложение.",
     "pasteBlockedElevatedTitle": "Поставянето е блокирано",
     "pasteBlockedElevated": "Активното приложение работи като администратор, затова Handy не може да поставя в него. Можете да копирате транскрипцията от История.",
+    "targetUnavailableTitle": "Field Not Found",
+    "targetUnavailable": "The field where this recording started was closed or can't be reached, so nothing was pasted anywhere else. You can copy the transcript from History.",
     "postProcessFailedTitle": "Поставено без постобработка",
     "postProcessFailed": "Постобработката не завърши, затова транскрипцията беше поставена без промени.",
     "filePostProcessFailedTitle": "Транскрибирано без постобработка",

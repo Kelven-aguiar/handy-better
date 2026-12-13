@@ -36,6 +36,12 @@ pub fn handle_shortcut_event(
 
     // Transcribe bindings are handled by the coordinator.
     if is_transcribe_binding(binding_id) {
+        // Capture the focused field first, before the coordinator (and any
+        // overlay) reacts, so a recording started by this press knows where
+        // its text belongs.
+        if is_pressed {
+            crate::target_session::on_transcribe_press(app);
+        }
         if let Some(coordinator) = app.try_state::<TranscriptionCoordinator>() {
             coordinator.send_input(
                 binding_id,
